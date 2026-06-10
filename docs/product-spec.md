@@ -1,80 +1,94 @@
 # Product Spec
 
-## Product Name
+## Product
 
 Pulse GTM Agents
 
-## One-Liner
+## Problem
 
-Open GTM agents that find useful market moments and turn operator feedback into a living campaign playbook.
+GTM teams miss useful public conversations because raw social listening is too noisy and disconnected from action.
 
-## Target User
+## Users
 
-Founders, growth operators, RevOps teams, and GTM engineers who want to find high-intent public conversations without turning social listening into spam.
+- founder-led sales teams
+- growth operators
+- RevOps teams
+- GTM engineers
+- technical marketers
 
-## Core Belief
+## Job To Be Done
 
-The best GTM opportunities are not just mentions. They are moments where a product can be genuinely useful.
+When a team wants to find relevant public market moments, they need a system that understands the product, scores opportunities, drafts appropriate actions, and learns from operator review.
 
-## Jobs To Be Done
+## MVP Behavior
 
-- Understand my product from my landing page.
-- Tell me which public conversations are worth acting on.
-- Explain why each opportunity matters.
-- Draft a useful comment, post, or competitive note.
-- Keep me in control before anything public happens.
-- Learn from what I approve, edit, or reject.
+### Start Run
 
-## MVP Scope
+The user enters a landing page URL. The system validates the URL and creates a run.
 
-- One-URL onboarding
-- Inferred GTM profile
-- Dynamic follow-up questions
-- Live dry-run progress
-- Opportunity inbox
-- Fit and risk scoring
-- Human review actions
-- Signal-to-Playbook Memory
+### Infer Profile
+
+The run creates a shared GTM profile:
+
+- company
+- product category
+- audience
+- trigger phrases
+- engagement boundaries
+- confidence score
+
+### Scan Sources
+
+The local engine returns deterministic source scan results for:
+
+- Reddit
+- Hacker News
+- GitHub Issues
+- Product Hunt
+- Web Search
+
+### Create Opportunities
+
+Each opportunity includes:
+
+- type
+- source
+- title
+- summary
+- intent
+- fit score
+- risk score
+- why it matters
+- suggested action
+- draft
+- status
+
+### Review Opportunities
+
+Supported review actions:
+
+- approve
+- save
+- teach
+- dismiss
+
+Review actions update:
+
+- opportunity status
+- feedback event log
+- playbook memory
 
 ## Non-Goals
 
-- No auto-posting by default
-- No spam automation
-- No black-box scoring
-- No broad dashboard without recommended action
+- auto-posting
+- scraping private sources
+- hiding scores inside a black box
+- requiring external credentials for local development
 
-## Opportunity Types
+## Success Criteria
 
-### Comment Opportunity
-
-A live conversation where a helpful reply could create trust, educate the market, or surface the product when relevant.
-
-### Original Post Idea
-
-A recurring market pain or observed pattern that should become founder-led or company-led content.
-
-### Competitive Intelligence
-
-A signal about competitor positioning, product gaps, pricing, launch activity, or repeated customer complaints.
-
-## Review Actions
-
-- Approve
-- Copy draft
-- Teach
-- Dismiss
-
-Each action creates a feedback event. Feedback events update the playbook memory.
-
-## Success Metrics
-
-- Time from landing page input to useful opportunity
-- Percentage of opportunities approved
-- Risk-adjusted fit score of approved items
-- Number of useful playbook rules learned
-- Response time to high-intent market moments
-- Operator trust in draft quality
-
-## Differentiation
-
-Most listening tools summarize the market. Pulse GTM Agents converts signals into reviewed actions and remembered strategy.
+- A new user can run the app locally with `npm run dev`.
+- A run creates a profile and opportunities.
+- Review actions persist to disk.
+- Memory changes after review.
+- Evals can verify the core loop.

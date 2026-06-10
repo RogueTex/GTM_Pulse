@@ -1,82 +1,97 @@
 # Pulse GTM Agents
 
-Pulse GTM Agents is an agent-native go-to-market system.
+Pulse GTM Agents is a local end-to-end GTM agent workspace. It turns a company URL into an inferred GTM profile, deterministic research run, scored opportunities, human review actions, feedback events, and playbook memory.
 
-It starts with one landing page, infers a GTM profile, streams a live dry-run research process, finds high-intent public market signals, drafts useful human-reviewed actions, and updates a visible campaign playbook from operator feedback.
+The repo runs without external services. It uses Node's built-in HTTP server, browser `fetch`, and JSON persistence in `data/state.json`.
 
-The product adds a distinct operating layer: **Signal-to-Playbook Memory**.
+## What Works
 
-## Core Loop
+- Start a GTM research run from a landing page URL
+- Infer product, audience, trigger phrases, and engagement boundaries
+- Generate deterministic source scan results
+- Create comment, post, and competitive-intelligence opportunities
+- Filter opportunities by query, type, and status
+- Approve, save, teach, or dismiss opportunities
+- Persist feedback events and playbook memory rules
+- Reset local data from the UI or API
+- Run dependency-free API evals
 
-1. Enter a company landing page.
-2. The agents infer product, ICP, trigger phrases, competitors, and engagement boundaries.
-3. The run streams research stages so the user can see the agent working.
-4. Opportunities appear as comment ideas, original post ideas, and competitive intelligence.
-5. Each opportunity includes fit score, risk score, why it matters, suggested action, and a draft.
-6. The user approves, copies, dismisses, or teaches the system.
-7. Feedback updates the visible playbook memory.
-
-## Why It Matters
-
-This is not a generic AI chatbot. It is designed around GTM workflow, agent UX, scoring, human review, and a clear path toward real integrations.
-
-The current build is intentionally dependency-free so it can run anywhere, while the repo documents how the system can evolve into a full production service.
-
-## Features
-
-- One-URL onboarding flow
-- Live dry-run agent progress
-- Source activity panel
-- Inferred GTM profile
-- Dynamic follow-up questions
-- Opportunity inbox with search and filtering
-- Fit and risk scoring
-- Human-approved drafts
-- Approve, save, teach, and dismiss actions
-- Signal-to-Playbook Memory
-- Medium article draft for positioning the build
-
-## Run Locally
-
-Open `index.html` directly in a browser, or serve the folder:
+## Quick Start
 
 ```bash
-python3 -m http.server 4173
+npm run reset
+npm run dev
 ```
 
-Then visit:
+Open:
 
 ```text
 http://localhost:4173
 ```
 
-## Repo Map
+## Scripts
+
+```bash
+npm run dev      # start local app
+npm run start    # same as dev
+npm run reset    # reset data/state.json
+npm run check    # syntax-check server and client JS
+```
+
+## Project Structure
 
 ```text
 .
-├── index.html
-├── styles.css
-├── app.js
-├── article-draft.md
-└── docs
-    ├── architecture.md
-    └── product-spec.md
+├── data
+│   └── state.json
+├── docs
+│   ├── api.md
+│   ├── architecture.md
+│   ├── data-model.md
+│   ├── evals.md
+│   └── product-spec.md
+├── evals
+│   └── e2e.js
+├── public
+│   ├── app.js
+│   ├── index.html
+│   └── styles.css
+├── server
+│   ├── agent-engine.js
+│   ├── index.js
+│   ├── reset-data.js
+│   └── store.js
+└── package.json
 ```
 
-## Real Product Extension Points
+## Core Flow
 
-- Landing page ingestion via Exa, Firecrawl, or custom fetcher
-- Structured GTM profile extraction with an LLM
-- Search adapters for Reddit, Hacker News, GitHub, X, LinkedIn, and web search
-- Persistent storage for profiles, opportunities, feedback, and learned rules
-- Email alerts for high-fit opportunities
-- Browser companion for approved research missions
-- Human review queue with approval, edits, and audit history
+1. User submits a landing page URL.
+2. `AgentEngine` creates a run and inferred GTM profile.
+3. Source adapters produce deterministic source activity.
+4. Opportunity templates become scored review items.
+5. User reviews each opportunity.
+6. Review actions update opportunity status, feedback events, and memory rules.
+7. State persists to `data/state.json`.
 
-## Article Angle
+## Local Data
 
-Suggested Medium title:
+The app persists state in:
 
-> I Built GTM Agents That Turn Market Signals Into a Living Playbook
+```text
+data/state.json
+```
 
-The article draft is in `article-draft.md`.
+Reset it at any time:
+
+```bash
+npm run reset
+```
+
+## API
+
+See [docs/api.md](docs/api.md).
+
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md).

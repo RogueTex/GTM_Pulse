@@ -1,116 +1,81 @@
 # Architecture
 
-Pulse GTM Agents currently ships as a dependency-free static prototype. The frontend simulates the core loop that a production agent system would run with real model calls, search adapters, persistence, and scheduled jobs.
+Pulse GTM Agents is a local full-stack Node application with a deterministic agent engine and JSON persistence.
 
-## Current Architecture
-
-```text
-index.html
-  App structure and product surfaces
-
-styles.css
-  Responsive application UI
-
-app.js
-  Seeded agent stages, profile fields, questions, opportunities, scoring,
-  inbox filtering, dry-run streaming, and playbook memory updates
-```
-
-## Production Architecture
+## Runtime
 
 ```text
-Landing Page URL
-  -> Ingestion Service
-  -> GTM Profile Extractor
-  -> Dynamic Question Generator
-  -> Source Search Adapters
-  -> Opportunity Scorer
-  -> Draft Generator
-  -> Human Review Queue
-  -> Feedback Memory
-  -> Hourly Monitor
-  -> Email Alerts
+Browser UI
+  -> /api/workspace
+  -> /api/runs
+  -> /api/opportunities
+  -> /api/opportunities/:id/:action
+  -> AgentEngine
+  -> Store
+  -> data/state.json
 ```
 
-## Suggested Stack
+## Server
 
-- Next.js for the application shell and API routes
-- OpenAI structured outputs for GTM profile, opportunity scoring, and drafts
-- Exa or Firecrawl for landing page and web research
-- Source adapters for Reddit, Hacker News, GitHub issues, and web search
-- Supabase Postgres for profiles, opportunities, feedback, and run state
-- Cron jobs for recurring research
-- Resend for high-quality opportunity alerts
+`server/index.js` owns the HTTP server, static file serving, API routing, and JSON responses.
 
-## Data Model Sketch
+It uses only built-in Node modules:
+
+- `node:http`
+- `node:fs/promises`
+- `node:path`
+- `node:url`
+
+## Agent Engine
+
+`server/agent-engine.js` owns product behavior:
+
+- URL validation
+- GTM profile inference
+- run creation
+- source scan generation
+- opportunity generation
+- opportunity filtering
+- review actions
+- feedback events
+- playbook memory updates
+
+The engine is deterministic so local evals can test behavior without network calls or model calls.
+
+## Store
+
+`server/store.js` owns persistence.
+
+The store reads and writes a single JSON document:
 
 ```text
-profiles
-  id
-  url
-  product_name
-  description
-  target_customers
-  excluded_audiences
-  trigger_phrases
-  competitors
-  tone_rules
-  created_at
-  updated_at
-
-opportunities
-  id
-  profile_id
-  source
-  source_url
-  type
-  summary
-  why_it_matters
-  suggested_action
-  draft
-  fit_score
-  risk_score
-  status
-  created_at
-
-feedback_events
-  id
-  opportunity_id
-  action
-  note
-  created_at
-
-playbook_rules
-  id
-  profile_id
-  rule
-  weight
-  source_event_id
-  created_at
+data/state.json
 ```
 
-## Agent Responsibilities
+This makes local development transparent. You can inspect the entire application state without a database.
 
-### Profile Agent
+## Frontend
 
-Reads the landing page and creates the shared GTM profile. It should capture product, audience, pain, alternatives, differentiators, excluded users, trigger phrases, and tone boundaries.
+`public/app.js` owns client state and API calls.
 
-### Question Agent
+It renders:
 
-Finds only the missing context that materially improves opportunity quality. The product should feel like reviewing a smart first draft, not filling out a long form.
+- run lifecycle
+- source activity
+- GTM profile
+- opportunity inbox
+- memory rules
+- feedback events
+- API route list
 
-### Source Agents
+## Production Extension Path
 
-Search source-specific conversations and preserve platform norms. Reddit, Hacker News, and GitHub all require different standards for what counts as useful participation.
+The deterministic engine can be swapped piece by piece:
 
-### Scoring Agent
-
-Scores opportunity fit, risk, freshness, intent, novelty, and usefulness. Scores must be visible so the operator understands why something is recommended.
-
-### Draft Agent
-
-Drafts a useful response or original post idea. It should lead with help, disclose appropriately, and avoid spammy automation.
-
-### Memory Agent
-
-Turns operator feedback into playbook rules that influence future scoring, prioritization, and draft tone.
+- replace profile inference with an LLM structured-output call
+- replace source templates with adapters for Reddit, Hacker News, GitHub, LinkedIn, X, and web search
+- replace JSON store with Postgres
+- add background schedules for recurring runs
+- add auth and team workspaces
+- add queue-backed review workflows
+- add outbound alerting for high-fit opportunities

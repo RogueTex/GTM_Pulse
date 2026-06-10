@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse GTM Agents</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">PG</div>
+          <div>
+            <p>Agent workspace</p>
+            <h1>Pulse GTM Agents</h1>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-item active" data-view="run" type="button">Run</button>
+          <button class="nav-item" data-view="profile" type="button">Profile</button>
+          <button class="nav-item" data-view="inbox" type="button">Inbox</button>
+          <button class="nav-item" data-view="memory" type="button">Memory</button>
+          <button class="nav-item" data-view="api" type="button">API</button>
+        </nav>
+        <section class="side-note">
+          <span>Local state</span>
+          <strong id="runCount">0 runs</strong>
+          <p>Runs, reviews, and memory rules persist to `data/state.json`.</p>
+        </section>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">End-to-end local GTM agent system</p>
+            <h2 id="viewTitle">Run</h2>
+          </div>
+          <button id="resetButton" class="ghost-button" type="button">Reset data</button>
+        </header>
+
+        <section class="view active" id="run">
+          <section class="hero">
+            <div>
+              <p class="eyebrow">Start a research run</p>
+              <h2>Turn a landing page into reviewed GTM opportunities.</h2>
+              <p>
+                The local agent engine infers a GTM profile, scans source adapters,
+                scores opportunities, drafts actions, and saves feedback into memory.
+              </p>
+            </div>
+            <form id="runForm" class="run-form">
+              <label for="urlInput">Landing page URL</label>
+              <div class="input-row">
+                <input id="urlInput" type="url" value="https://useclearbit.com" required />
+                <button class="primary-button" type="submit">Start run</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="grid two">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Run lifecycle</p>
+                  <h3>Agent stages</h3>
+                </div>
+                <span id="runStatus" class="pill">No run</span>
+              </div>
+              <div id="stageList" class="stack"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Adapters</p>
+                  <h3>Sources scanned</h3>
+                </div>
+              </div>
+              <div id="sourceList" class="stack"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="profile">
+          <div class="grid two">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Shared context</p>
+                  <h3>Inferred GTM profile</h3>
+                </div>
+              </div>
+              <div id="profilePanel" class="profile-panel"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Guardrails</p>
+                  <h3>Engagement boundaries</h3>
+                </div>
+              </div>
+              <div id="boundaryList" class="stack"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="inbox">
+          <div class="toolbar">
+            <label class="search">
+              <span>Search</span>
+              <input id="searchInput" type="search" placeholder="Search opportunity text" />
+            </label>
+            <select id="typeFilter" aria-label="Opportunity type">
+              <option value="all">All types</option>
+              <option value="Comment">Comment</option>
+              <option value="Post">Post</option>
+              <option value="Competitive">Competitive</option>
+            </select>
+            <select id="statusFilter" aria-label="Opportunity status">
+              <option value="all">All statuses</option>
+              <option value="new">New</option>
+              <option value="approved">Approved</option>
+              <option value="saved">Saved</option>
+              <option value="taught">Taught</option>
+              <option value="dismissed">Dismissed</option>
+            </select>
+          </div>
+          <div id="opportunityList" class="opportunity-list"></div>
+        </section>
+
+        <section class="view" id="memory">
+          <div class="grid two">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Feedback loop</p>
+                  <h3>Playbook memory</h3>
+                </div>
+                <span id="memoryCount" class="pill">0 rules</span>
+              </div>
+              <div id="memoryList" class="stack"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Audit trail</p>
+                  <h3>Review events</h3>
+                </div>
+              </div>
+              <div id="feedbackList" class="stack"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="api">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Backend contract</p>
+                <h3>Routes used by this UI</h3>
+              </div>
+            </div>
+            <div class="route-list">
+              <code>GET /api/health</code>
+              <code>GET /api/workspace</code>
+              <code>POST /api/runs</code>
+              <code>GET /api/runs/:id</code>
+              <code>GET /api/opportunities?q=&amp;type=&amp;status=</code>
+              <code>POST /api/opportunities/:id/:action</code>
+              <code>POST /api/reset</code>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
