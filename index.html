@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse GTM Agents | Signal-to-Playbook Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Agent workspace">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">PG</div>
+          <div>
+            <p class="eyebrow">Agent workspace</p>
+            <h1>Pulse GTM Agents</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Views">
+          <button class="nav-item active" data-view="run" type="button">
+            <span aria-hidden="true">01</span>
+            Live run
+          </button>
+          <button class="nav-item" data-view="profile" type="button">
+            <span aria-hidden="true">02</span>
+            GTM profile
+          </button>
+          <button class="nav-item" data-view="inbox" type="button">
+            <span aria-hidden="true">03</span>
+            Opportunity inbox
+          </button>
+          <button class="nav-item" data-view="memory" type="button">
+            <span aria-hidden="true">04</span>
+            Playbook memory
+          </button>
+          <button class="nav-item" data-view="article" type="button">
+            <span aria-hidden="true">05</span>
+            Medium draft
+          </button>
+        </nav>
+
+        <section class="side-panel">
+          <p class="eyebrow">Unique twist</p>
+          <h2>Signal-to-Playbook Memory</h2>
+          <p>
+            Every approve, dismiss, and teach action updates the campaign
+            playbook. The system does not just find opportunities; it learns
+            what useful GTM motion looks like for this product.
+          </p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agent-native GTM workflow</p>
+            <h2 id="viewTitle">Live run</h2>
+          </div>
+          <div class="mode-toggle" role="group" aria-label="Run mode">
+            <button class="active" type="button">Dry run</button>
+            <button type="button">Real mode</button>
+          </div>
+        </header>
+
+        <section class="view active" id="run">
+          <section class="hero-panel">
+            <div class="hero-text">
+              <p class="eyebrow">Start from one URL</p>
+              <h2>Find the moments where your product should show up.</h2>
+              <p>
+                Enter a landing page. The agents infer GTM context, search
+                public market signals, rank useful opportunities, and draft
+                human-reviewed actions.
+              </p>
+            </div>
+            <form id="runForm" class="run-form">
+              <label for="siteUrl">Company landing page</label>
+              <div class="url-row">
+                <input id="siteUrl" type="url" value="https://useclearbit.com" />
+                <button class="primary-button" type="submit">Run agents</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="run-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Agent progress</p>
+                  <h3>Live research stream</h3>
+                </div>
+                <span id="runStatus" class="status-pill">Idle</span>
+              </div>
+              <div id="stageList" class="stage-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Source activity</p>
+                  <h3>Signals scanned</h3>
+                </div>
+              </div>
+              <div id="sourceList" class="source-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="profile">
+          <div class="profile-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Inferred profile</p>
+                  <h3>Shared agent context</h3>
+                </div>
+              </div>
+              <div id="profileCards" class="profile-cards"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Dynamic questions</p>
+                  <h3>Only what improves the run</h3>
+                </div>
+              </div>
+              <div id="questionList" class="question-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="inbox">
+          <div class="inbox-toolbar">
+            <label class="search-field">
+              <span aria-hidden="true">?</span>
+              <input id="opportunitySearch" type="search" placeholder="Search opportunities" />
+            </label>
+            <select id="opportunityFilter" aria-label="Filter opportunity type">
+              <option value="all">All opportunity types</option>
+              <option value="Comment">Comment opportunities</option>
+              <option value="Post">Original post ideas</option>
+              <option value="Competitive">Competitive intelligence</option>
+            </select>
+          </div>
+          <div id="opportunityList" class="opportunity-list"></div>
+        </section>
+
+        <section class="view" id="memory">
+          <div class="memory-grid">
+            <section class="panel memory-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Learning layer</p>
+                  <h3>Signal-to-Playbook Memory</h3>
+                </div>
+                <span id="memoryScore" class="status-pill">3 rules</span>
+              </div>
+              <div id="memoryRules" class="memory-rules"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Next campaign</p>
+                  <h3>Auto-built playbook</h3>
+                </div>
+              </div>
+              <div id="playbook" class="playbook"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="article">
+          <article class="article-panel">
+            <p class="eyebrow">Medium-ready thesis</p>
+            <h2>I Built GTM Agents That Turn Market Signals Into a Living Playbook</h2>
+            <p>
+              Social listening tools usually stop at dashboards and alerts. I
+              wanted to build the next step: agents that understand a product,
+              find moments where it can be useful, draft the action, and learn
+              from every human decision.
+            </p>
+            <p>
+              Pulse GTM Agents starts with one landing page, infers a GTM
+              profile, streams a dry-run research process, and fills an
+              opportunity inbox with comment opportunities, post ideas, and
+              competitive intelligence.
+            </p>
+            <p>
+              The twist is Signal-to-Playbook Memory. Every accepted, dismissed,
+              or taught opportunity updates the visible campaign rules, so the
+              system becomes more aligned with the operator over time.
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
